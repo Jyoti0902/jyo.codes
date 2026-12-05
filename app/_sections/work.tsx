@@ -7,14 +7,14 @@ export function Work() {
     <section
       id="work"
       data-rabbit-section="work"
-      className="relative scroll-mt-20 border-t border-line bg-surface py-20 sm:py-28"
+      className="relative scroll-mt-16 border-t border-line bg-surface py-14 sm:py-20"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading
           index="01"
           label="Selected work"
           title="Production products, shipped with care."
-          description="Five client platforms across healthcare, real estate and events — with ownership across interface, APIs and delivery. Pick a project to see the live product."
+          description="Client platforms across healthcare, real estate, events and pharmacy — with ownership across interface, APIs and delivery. Pick a project to explore the live product."
         />
 
         <ProjectExplorer projects={site.projects} />

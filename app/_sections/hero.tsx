@@ -1,30 +1,42 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+} from "framer-motion";
 import { Tilt } from "@/app/_components/tilt";
+import { SplitText } from "@/app/_components/split-text";
 import { useRabbit } from "@/app/_components/rabbit";
 import { asset, site } from "@/lib/site";
-import { pick, rabbitLines, type MomoExpression, type RabbitMood } from "@/lib/rabbit";
+import {
+  pick,
+  rabbitLines,
+  type MomoExpression,
+  type RabbitMood,
+} from "@/lib/rabbit";
 import {
   ArrowDown,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Download,
-  Github,
+  Globe,
   Linkedin,
   Mail,
   MapPin,
-  Sparkles,
 } from "@/app/_components/icons";
 
 const socials = [
-  { label: "GitHub", href: site.github, Icon: Github },
   { label: "LinkedIn", href: site.linkedin, Icon: Linkedin },
   { label: "Email", href: `mailto:${site.email}`, Icon: Mail },
 ] as const;
 
-const featured = site.projects[0];
+const showcaseProjects = site.projects;
+const SLIDE_MS = 5200;
 
 const container = {
   hidden: {},
@@ -48,18 +60,35 @@ export function Hero() {
   const [shot, setShot] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  const shots = featured.images;
-  const total = shots.length;
+  const total = showcaseProjects.length;
+  const activeProject = showcaseProjects[shot];
+  const domain = activeProject.href
+    .replace(/^https?:\/\//, "")
+    .replace(/\/$/, "");
+  const elapsedRef = useRef(0);
+  const slideProgress = useMotionValue(0);
 
-  useEffect(() => {
+  useAnimationFrame((_, delta) => {
     if (reduceMotion || paused || total < 2) return;
+    if (typeof document !== "undefined" && document.hidden) return;
 
-    const id = window.setInterval(() => {
+    // Clamp large frame gaps (e.g. tab switch) so the slide doesn't jump ahead.
+    elapsedRef.current += Math.min(delta, 100);
+    const ratio = Math.min(elapsedRef.current / SLIDE_MS, 1);
+    slideProgress.set(ratio);
+
+    if (elapsedRef.current >= SLIDE_MS) {
+      elapsedRef.current = 0;
+      slideProgress.set(0);
       setShot((value) => (value + 1) % total);
-    }, 5400);
+    }
+  });
 
-    return () => window.clearInterval(id);
-  }, [reduceMotion, paused, total]);
+  function selectShot(index: number) {
+    elapsedRef.current = 0;
+    slideProgress.set(0);
+    setShot((index + total) % total);
+  }
 
   function hint(
     key: keyof typeof rabbitLines.hero,
@@ -78,46 +107,62 @@ export function Hero() {
     <section id="home" className="relative overflow-hidden">
       <div
         aria-hidden
-        className="aurora pointer-events-none absolute -top-44 right-[-12%] h-[520px] w-[520px] rounded-full opacity-70 blur-2xl sm:h-[660px] sm:w-[660px]"
+        className="grid-bg pointer-events-none absolute inset-0 opacity-70"
+      />
+      <div
+        aria-hidden
+        className="aurora aurora-drift pointer-events-none absolute -top-44 right-[-12%] h-[520px] w-[520px] rounded-full opacity-70 blur-2xl sm:h-[660px] sm:w-[660px]"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-20 sm:pb-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+      <div className="relative mx-auto w-full max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-14">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
           <motion.div
             initial={reduceMotion ? "visible" : "hidden"}
             animate="visible"
             variants={container}
           >
-            <motion.div variants={item}>
+            <motion.div
+              variants={item}
+              className="flex flex-wrap items-center gap-x-3 gap-y-2"
+            >
               <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[11.5px] font-medium text-muted shadow-sm">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-fill opacity-70" />
-                  <span className="status-dot relative inline-flex size-1.5 rounded-full bg-accent" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-fill opacity-65 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
                 </span>
                 {site.hero.status}
               </span>
+
+              <span className="inline-flex items-center gap-2 text-[10.5px] font-medium tracking-[0.18em] text-faint uppercase">
+                <span aria-hidden className="h-px w-5 bg-line-strong" />
+                {site.hero.eyebrow}
+              </span>
             </motion.div>
 
-            <motion.h1
-              variants={item}
-              className="mt-6 max-w-[15ch] text-[clamp(2.5rem,5.6vw,4.15rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-balance"
-            >
-              {site.hero.headingLead}{" "}
-              <span className="text-accent-gradient">
-                {site.hero.headingAccent}
-              </span>
-            </motion.h1>
+            <h1 className="mt-5 max-w-[16ch] text-[clamp(2.5rem,5.4vw,4.15rem)] leading-[0.95] font-semibold tracking-[-0.055em] text-balance">
+              <SplitText
+                text={site.hero.headingLead}
+                delay={0.12}
+                className="block"
+              />
+              <SplitText
+                text={site.hero.headingAccent}
+                delay={0.34}
+                className="mt-1 block"
+                wordClassName="text-accent-gradient"
+              />
+            </h1>
 
             <motion.p
               variants={item}
-              className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base"
+              className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[15.5px]"
             >
               {site.hero.subheading}
             </motion.p>
 
             <motion.div
               variants={item}
-              className="mt-7 flex flex-wrap items-center gap-2.5"
+              className="mt-6 flex flex-wrap items-center gap-2.5"
             >
               <a
                 href="#work"
@@ -141,7 +186,7 @@ export function Hero() {
 
               <a
                 href={site.resume}
-                download="Jyoti-Resume.pdf"
+                download={site.resumeFilename}
                 onMouseEnter={() => hint("resume", "idle", "reading")}
                 onFocus={() => hint("resume", "idle", "reading")}
                 className="inline-flex items-center gap-1.5 px-1.5 py-2.5 text-[12.5px] text-muted transition-colors hover:text-ink"
@@ -153,7 +198,7 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-5"
+              className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-4"
             >
               <div className="flex items-center gap-1.5">
                 {socials.map(({ label, href, Icon }) => (
@@ -190,184 +235,180 @@ export function Hero() {
             className="relative"
           >
             <div
-              className="relative mx-auto max-w-md lg:max-w-none"
+              className="relative mx-auto max-w-xl lg:max-w-none"
               onPointerEnter={() => setPaused(true)}
               onPointerLeave={() => setPaused(false)}
+              onFocusCapture={() => setPaused(true)}
+              onBlurCapture={() => setPaused(false)}
             >
-              <motion.div
-                animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-                transition={{
-                  duration: 7,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative"
+              <Tilt
+                max={4}
+                hoverScale={1.006}
+                className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_28px_72px_-44px_rgba(24,24,27,0.4)]"
               >
-                <motion.span
-                  aria-hidden
-                  animate={
-                    reduceMotion
-                      ? undefined
-                      : {
-                          y: [0, -8, 0],
-                          rotate: [0, 10, 0],
-                          opacity: [0.55, 1, 0.55],
-                        }
-                  }
-                  transition={{
-                    duration: 5.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="pointer-events-none absolute -top-5 -left-4 z-10 hidden text-accent sm:block"
-                >
-                  <Sparkles className="size-5" />
-                </motion.span>
+                <div className="flex items-center gap-2 border-b border-line bg-elevated/70 px-3.5 py-2">
+                  <span aria-hidden className="flex gap-1">
+                    <span className="size-1.5 rounded-full bg-danger/60" />
+                    <span className="size-1.5 rounded-full bg-warn/60" />
+                    <span className="size-1.5 rounded-full bg-accent-fill/70" />
+                  </span>
 
-                <motion.span
-                  aria-hidden
-                  animate={
-                    reduceMotion
-                      ? undefined
-                      : {
-                          y: [0, 7, 0],
-                          rotate: [0, -12, 0],
-                          opacity: [0.4, 0.9, 0.4],
-                        }
-                  }
-                  transition={{
-                    duration: 6.4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="pointer-events-none absolute -bottom-4 -left-2 z-10 hidden text-accent sm:block"
-                >
-                  <Sparkles className="size-3.5" />
-                </motion.span>
+                  <a
+                    href={activeProject.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mx-auto inline-flex min-w-0 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[10px] text-faint transition-colors hover:border-accent/40 hover:text-ink"
+                  >
+                    <Globe className="size-2.5 shrink-0" />
+                    <span className="truncate">{domain}</span>
+                  </a>
 
-                <Tilt
-                  max={7}
-                  hoverScale={1.012}
-                  className="overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-[0_32px_80px_-52px_rgba(24,24,27,0.55)]"
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[9px] font-medium tracking-[0.12em] text-accent uppercase">
+                    <span className="size-1.5 rounded-full bg-accent-fill" />
+                    Live
+                  </span>
+                </div>
+
+                <div
+                  className="group/hero-shot relative aspect-[16/9] overflow-hidden bg-surface"
+                  onMouseEnter={() => hint("shot", "curious", "peeking")}
                 >
-                  <div className="relative overflow-hidden rounded-xl">
-                    <div
-                      className="relative aspect-[16/11] overflow-hidden"
-                      onMouseEnter={() => hint("shot", "curious", "pointing")}
-                    >
-                      <motion.div
-                        className="flex h-full w-full"
-                        animate={{ x: `-${shot * 100}%` }}
-                        transition={
-                          reduceMotion
-                            ? { duration: 0 }
-                            : { duration: 0.75, ease: [0.16, 1, 0.3, 1] }
-                        }
+                  <motion.div
+                    className="flex h-full w-full"
+                    animate={{ x: `-${shot * 100}%` }}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
+                    }
+                  >
+                    {showcaseProjects.map((project, index) => (
+                      <div
+                        key={project.slug}
+                        className="relative h-full w-full shrink-0"
                       >
-                        {shots.map((src, index) => (
-                          <div
-                            key={src}
-                            className="relative h-full w-full shrink-0"
-                          >
-                            <Image
-                              src={asset(src)}
-                              alt={`${featured.title} interface preview ${index + 1}`}
-                              fill
-                              sizes="(min-width: 1024px) 44vw, 100vw"
-                              className="object-cover object-left-top"
-                              preload={index === 0}
-                            />
-                          </div>
-                        ))}
-                      </motion.div>
-
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
-
-                      <div className="absolute top-3 right-3 z-20 flex items-center gap-1 rounded-full border border-white/20 bg-black/30 px-2 py-1.5 backdrop-blur">
-                        {shots.map((src, index) => (
-                          <button
-                            key={src}
-                            type="button"
-                            onClick={() => setShot(index)}
-                            aria-label={`Show ${featured.title} screenshot ${index + 1}`}
-                            aria-current={index === shot ? "true" : undefined}
-                            className={`h-1 rounded-full transition-all duration-300 ${
-                              index === shot
-                                ? "w-4 bg-white"
-                                : "w-1 bg-white/50 hover:bg-white/80"
-                            }`}
-                          />
-                        ))}
+                        <Image
+                          src={asset(project.images[0])}
+                          alt={`${project.title} — ${project.category}`}
+                          fill
+                          sizes="(min-width: 1024px) 52vw, 100vw"
+                          className="object-contain object-center"
+                          loading={index === 0 ? "eager" : "lazy"}
+                        />
                       </div>
+                    ))}
+                  </motion.div>
 
-                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-                        <div className="min-w-0 text-white">
-                          <p className="text-[9.5px] font-medium tracking-[0.18em] text-white/70 uppercase">
-                            Selected work
-                          </p>
-                          <p className="mt-1 truncate text-[14px] font-medium">
-                            {featured.title}
-                          </p>
-                        </div>
+                  {total > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => selectShot(shot - 1)}
+                        aria-label="Previous project preview"
+                        className="absolute top-1/2 left-2.5 z-20 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-surface/90 text-ink shadow-sm backdrop-blur transition hover:scale-105 hover:border-accent/50 hover:text-accent sm:opacity-0 sm:group-hover/hero-shot:opacity-100 sm:focus-visible:opacity-100"
+                      >
+                        <ChevronLeft className="size-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => selectShot(shot + 1)}
+                        aria-label="Next project preview"
+                        className="absolute top-1/2 right-2.5 z-20 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-surface/90 text-ink shadow-sm backdrop-blur transition hover:scale-105 hover:border-accent/50 hover:text-accent sm:opacity-0 sm:group-hover/hero-shot:opacity-100 sm:focus-visible:opacity-100"
+                      >
+                        <ChevronRight className="size-4" />
+                      </button>
+                    </>
+                  ) : null}
+                </div>
 
-                        <a
-                          href="#work"
-                          onMouseEnter={() => hint("primary", "excited")}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur transition-colors hover:bg-white/25"
-                        >
-                          View case
-                          <ArrowUpRight className="size-3" />
-                        </a>
-                      </div>
-                    </div>
+                <div className="flex gap-1 border-t border-line/70 bg-elevated/50 px-3.5 pt-2.5">
+                  {showcaseProjects.map((project, index) => (
+                    <button
+                      key={project.slug}
+                      type="button"
+                      onClick={() => selectShot(index)}
+                      aria-label={`Preview ${project.title}`}
+                      aria-current={index === shot ? "true" : undefined}
+                      className="relative h-1 flex-1 cursor-pointer overflow-hidden rounded-full bg-line"
+                    >
+                      {index === shot ? (
+                        <motion.span
+                          className="absolute inset-0 origin-left rounded-full bg-accent"
+                          style={{
+                            scaleX: reduceMotion ? 1 : slideProgress,
+                          }}
+                        />
+                      ) : index < shot ? (
+                        <span className="absolute inset-0 rounded-full bg-accent/45" />
+                      ) : null}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between gap-3 bg-elevated/50 px-3.5 py-2.5">
+                  <div className="min-w-0">
+                    <p className="flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] text-faint uppercase">
+                      <span className="tabular-nums text-accent">
+                        {String(shot + 1).padStart(2, "0")} /{" "}
+                        {String(total).padStart(2, "0")}
+                      </span>
+                      <span aria-hidden className="text-line-strong">
+                        ·
+                      </span>
+                      <span className="truncate">
+                        {activeProject.category} · {activeProject.client}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 truncate text-[13.5px] font-semibold text-ink">
+                      {activeProject.title}
+                    </p>
                   </div>
-                </Tilt>
-              </motion.div>
-            </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 px-1">
-              <p className="text-[11.5px] text-faint">
-                {featured.category} · {featured.client}
-              </p>
-
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 shadow-sm">
-                <span
-                  aria-hidden
-                  className="size-1.5 rounded-full bg-accent-fill"
-                />
-                <span className="text-[11.5px] font-medium text-muted">
-                  {site.projects.length} client products shipped
-                </span>
-              </p>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => selectShot(shot - 1)}
+                      aria-label="Previous project"
+                      className="grid size-7 cursor-pointer place-items-center rounded-full border border-line bg-surface text-muted transition hover:border-line-strong hover:text-ink"
+                    >
+                      <ChevronLeft className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => selectShot(shot + 1)}
+                      aria-label="Next project"
+                      className="grid size-7 cursor-pointer place-items-center rounded-full border border-line bg-surface text-muted transition hover:border-line-strong hover:text-ink"
+                    >
+                      <ChevronRight className="size-3.5" />
+                    </button>
+                    <a
+                      href="#work"
+                      onMouseEnter={() => hint("primary", "excited")}
+                      className="inline-flex items-center gap-1 rounded-full bg-accent-fill px-3 py-1.5 text-[11px] font-medium text-accent-fill-ink transition hover:brightness-105"
+                    >
+                      View work
+                      <ArrowUpRight className="size-3" />
+                    </a>
+                  </div>
+                </div>
+              </Tilt>
             </div>
           </motion.div>
         </div>
 
-        <div className="mt-14 grid gap-3 sm:grid-cols-3">
-          {site.stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={
-                reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.5 + index * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              onMouseEnter={() => hint("stats", "excited", "celebrate")}
-              className="card card-hover px-5 py-5"
-            >
-              <p className="text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-[1.7rem]">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+        <motion.a
+          href="#work"
+          initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.55, duration: 0.6 }}
+          className="group mt-8 inline-flex items-center gap-3 text-[10.5px] font-medium tracking-[0.18em] text-faint uppercase transition-colors hover:text-ink"
+        >
+          <span className="grid size-8 place-items-center rounded-full border border-line bg-surface transition-colors group-hover:border-accent/50 group-hover:text-accent">
+            <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+          </span>
+          Scroll to explore
+          <span aria-hidden className="scroll-line h-6 w-px bg-line-strong" />
+        </motion.a>
       </div>
     </section>
   );

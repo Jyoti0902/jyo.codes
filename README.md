@@ -1,7 +1,6 @@
 # jyo.codes
 
-Personal portfolio for [Jyoti](https://github.com/Jyoti0902) — a software
-engineer building production web applications.
+Personal portfolio for [Jyoti](https://github.com/Jyoti0902) — a Full-Stack Developer building production web applications.
 
 The site is a single-page, statically exported portfolio with a light-first,
 editorial layout: white and zinc surfaces, a soft rose accent, and a strong
@@ -34,9 +33,9 @@ npm run lint    # eslint
 
 - **Hero** — availability, positioning, primary actions, a featured project
   preview and headline numbers.
-- **Selected work** — five shipped products in a `tablist`. On desktop the
-  project list sits beside a detailed, pageable screenshot; on smaller screens
-  it becomes a horizontal chip strip above the detail panel.
+- **Selected work** — shipped client products in a `tablist`. Projects switch
+  through a full-width, pageable screenshot and a short case study; the tab
+  strip scrolls horizontally on smaller screens.
 - **Experience** — current role, impact bullets, the toolkit in use, headline
   numbers and education.
 - **Tech stack** — grouped skill cards covering frontend, backend, data,
@@ -105,7 +104,7 @@ lib/theme.ts              Theme read/write helpers
 public/
   projects/<slug>/        Real screenshots, three per project
   momo/momo-default.png  Cut-out portrait for the corner sticker
-  Jyoti-Resume.pdf        Downloadable résumé
+  Jyoti_Full_Stack_Developer_Resume.pdf  Downloadable résumé
   og.png                  Social sharing image
 ```
 

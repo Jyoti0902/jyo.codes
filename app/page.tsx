@@ -29,17 +29,21 @@ const personSchema = {
     "@type": "CollegeOrUniversity",
     name: item.school,
   })),
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.linkedin],
   knowsAbout: [
     "React.js",
-    "Next.js",
     "TypeScript",
     "Node.js",
     "Express.js",
     "MongoDB",
     "PostgreSQL",
+    "SQL",
+    "Socket.IO",
     "AWS",
     "Docker",
+    "GitHub Actions",
+    "Unit Testing",
+    "AI-Assisted Development",
   ],
 };
 

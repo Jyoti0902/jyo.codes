@@ -159,6 +159,33 @@ export function Wrench(props: IconProps) {
   );
 }
 
+export function TestTube(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M9 3h6M10 3v6.5L5.4 17a2.6 2.6 0 0 0 2.3 3.9h8.6a2.6 2.6 0 0 0 2.3-3.9L14 9.5V3" />
+      <path d="M7.5 15h9" />
+    </svg>
+  );
+}
+
+export function Bot(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="4" y="8" width="16" height="11" rx="3" />
+      <path d="M12 8V4M8 3h8M8.5 13h.01M15.5 13h.01M9 16h6" />
+    </svg>
+  );
+}
+
+export function Globe(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z" />
+    </svg>
+  );
+}
+
 export function Sparkles(props: IconProps) {
   return (
     <svg {...base(props)}>

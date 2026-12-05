@@ -1,7 +1,13 @@
 import { SectionHeading } from "@/app/_components/section-heading";
 import { Reveal } from "@/app/_components/reveal";
 import { Hint } from "@/app/_components/hint";
-import { Check, GraduationCap, MapPin } from "@/app/_components/icons";
+import { CountUp } from "@/app/_components/count-up";
+import {
+  Check,
+  Download,
+  GraduationCap,
+  MapPin,
+} from "@/app/_components/icons";
 import { rabbitLines } from "@/lib/rabbit";
 import { site } from "@/lib/site";
 
@@ -23,7 +29,49 @@ export function Experience() {
           description="Real applications, real users — with ownership across front-end systems, secure APIs and deployment."
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
+        <Reveal className="mt-10">
+          <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface/60 p-4 sm:flex-row sm:items-center sm:gap-5">
+            <div className="flex items-center gap-3">
+              <span className="relative flex size-2.5 shrink-0">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-fill opacity-60 motion-reduce:hidden" />
+                <span className="relative size-2.5 rounded-full bg-accent" />
+              </span>
+              <div>
+                <p className="text-[11.5px] font-medium text-ink">
+                  Jun 2024 — Present
+                </p>
+                <p className="mt-0.5 text-[10.5px] text-faint">
+                  Software Engineer · Sensation Software Solutions
+                </p>
+              </div>
+            </div>
+
+            <span aria-hidden className="hidden h-px flex-1 bg-line sm:block" />
+
+            <div className="flex items-center gap-3">
+              <span className="size-2.5 shrink-0 rounded-full border border-line-strong bg-surface" />
+              <div>
+                <p className="text-[11.5px] font-medium text-muted">
+                  Jan 2024 — Jun 2024
+                </p>
+                <p className="mt-0.5 text-[10.5px] text-faint">
+                  Software Engineer Intern
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={site.resume}
+              download={site.resumeFilename}
+              className="group inline-flex w-fit items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-2 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <Download className="size-3.5" />
+              Résumé
+            </a>
+          </div>
+        </Reveal>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
           <Reveal>
             <Hint
               lines={rabbitLines.experience.role}
@@ -97,7 +145,7 @@ export function Experience() {
                     {experience.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-line bg-elevated px-2.5 py-1 text-[11px] text-muted"
+                        className="rounded-full border border-line bg-elevated px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-accent/40 hover:text-ink"
                       >
                         {tech}
                       </span>
@@ -116,11 +164,16 @@ export function Experience() {
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     By the numbers
                   </p>
-                  <div className="mt-4 grid grid-cols-2 gap-5">
+                  <div className="mt-4 grid gap-5">
                     {numbers.map((stat) => (
                       <div key={stat.label}>
                         <p className="text-3xl font-semibold tracking-[-0.04em] tabular-nums">
-                          {stat.value}
+                          <CountUp
+                            value={stat.value}
+                            decimals={stat.decimals}
+                            suffix={stat.suffix}
+                            unit={stat.unit}
+                          />
                         </p>
                         <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
                           {stat.label}
@@ -154,9 +207,15 @@ export function Experience() {
                   </p>
                 </div>
 
-                <span className="rounded-full border border-line bg-elevated px-3 py-1 text-[11px] font-medium text-muted">
-                  {experience.internship.period}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[12px] text-faint">
+                    <MapPin className="size-3.5" />
+                    {experience.internship.location}
+                  </span>
+                  <span className="rounded-full border border-line bg-elevated px-3 py-1 text-[11px] font-medium text-muted">
+                    {experience.internship.period}
+                  </span>
+                </div>
               </div>
 
               <p className="mt-4 text-[14px] leading-relaxed text-muted">
@@ -174,6 +233,17 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {experience.internship.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-line bg-elevated px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-accent/40 hover:text-ink"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </Hint>
         </Reveal>
@@ -194,9 +264,16 @@ export function Experience() {
                 className="h-full"
               >
                 <div className="card card-hover h-full p-5">
-                  <p className="text-[10px] font-medium tracking-[0.16em] text-faint uppercase">
-                    {entry.period}
-                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-[10px] font-medium tracking-[0.16em] text-faint uppercase">
+                      {entry.period}
+                    </p>
+                    {entry.grade ? (
+                      <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-[10px] font-medium text-muted">
+                        {entry.grade}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="mt-2 text-[14.5px] font-medium">
                     {entry.degree}
                   </p>

@@ -30,10 +30,6 @@ export function Ticker() {
             </div>
           </div>
 
-          <span className="hidden shrink-0 text-[10px] text-faint sm:inline">
-            {site.marquee.length} tools
-          </span>
-
           <ul className="sr-only">
             {site.marquee.map((tech) => (
               <li key={tech}>{tech}</li>

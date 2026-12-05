@@ -61,29 +61,29 @@ export const rabbitLines = {
   ],
 
   click: [
-    "Boop! Jyoti builds with React, Next.js and Node ✨",
+    "Boop! Jyoti builds with React, TypeScript and Node ✨",
     "DialysisOnGo is the flagship — clinic booking across India 🩺",
-    "Five live client products live under Work 👀",
+    "Live client products live under Work 👀",
     "Since Jun 2024: Software Engineer at Sensation Software Solutions 💼",
     "MCA, Panjab University — and a lot of production code 🎓",
   ],
 
   nav: {
     home: [
-      "Back to the top: 2 yrs 10 mos, 5 products, 3 markets 🎈",
+      "Back to the top: 2.5+ yrs building full-stack products 🎈",
       "Hero bit — featured project is DialysisOnGo ✨",
     ],
     work: [
-      "Five live products: DialysisOnGo, Sunny Homes, TraceVenue, VitalWatch, Appy Saúde 👀",
+      "Live products: DialysisOnGo, Sunny Homes, TraceVenue, VitalWatch, Appy Saúde 👀",
       "Healthcare, real estate and events — all shipped for real clients ✨",
     ],
     experience: [
       "Software Engineer at Sensation since Jun 2024, Mohali 💼",
-      "React, Next, Node and Express, with AWS and Docker for delivery 🧰",
+      "React, Node and Express, with AWS and Docker for delivery 🧰",
     ],
     skills: [
-      "React, Next, TypeScript, Node, Express, MongoDB, PostgreSQL, AWS, Docker 🛠️",
-      "Eleven frontend tools, six backend, three databases, six cloud 🌸",
+      "React, TypeScript, Node, Express, MongoDB, PostgreSQL, AWS, Docker 🛠️",
+      "Frontend, backend, databases, cloud, testing and AI/dev tools 🌸",
     ],
     about: [
       "MCA from Panjab University, B.Sc. from Kurukshetra 🌸",
@@ -91,21 +91,21 @@ export const rabbitLines = {
     ],
     contact: [
       "jyotibrar0927@gmail.com — the fastest way to reach her 💌",
-      "GitHub @Jyoti0902 and LinkedIn, right here 💗",
+      "LinkedIn and email, right here 💗",
     ],
   },
 
   section: {
     work: [
-      "Five client platforms: healthcare, real estate, events. Pick one 👈",
+      "Client platforms: healthcare, real estate, events. Pick one 👈",
       "Each project has three real screenshots — arrows page through them ✨",
     ],
     experience: [
-      "Sensation Software Solutions, Jun 2024 → now: five lines of real impact 💼",
-      "React, Next, TypeScript, Node, Express, MongoDB, Postgres, AWS, Docker 🧰",
+      "Sensation Software Solutions, Jun 2024 → now: seven lines of real impact 💼",
+      "React, TypeScript, Node, Express, MongoDB, Postgres, AWS, Docker 🧰",
     ],
     skills: [
-      "Eleven frontend tools, six backend, three databases, six cloud 🛠️",
+      "Frontend, backend, databases, cloud, testing and AI/dev tools 🛠️",
       "Hover a card — I'll name what's actually inside 🌸",
     ],
     about: [
@@ -119,24 +119,23 @@ export const rabbitLines = {
   },
 
   hero: {
-    primary: ["Explore My Work — five live client products inside ✨"],
+    primary: ["Explore My Work — live client products inside ✨"],
     secondary: ["Get In Touch — email is jyotibrar0927@gmail.com 💗"],
-    resume: ["One click: MCA, 2 yrs 10 mos, React / Next / Node — page one 📄"],
+    resume: ["One click: MCA, 2.5+ yrs, React / Node / MongoDB — page one 📄"],
     shot: [
-      "DialysisOnGo — real clinics in Bangalore, Chennai and Mumbai 🩺",
-      "Featured project: three screenshots, paged by the dots above 👀",
+      "Five shipped client products — DialysisOnGo, Sunny Homes, TraceVenue, VitalWatch, Appy Saúde 👀",
+      "Click the arrows or bars to preview each live client product ✨",
     ],
-    social: ["GitHub @Jyoti0902 · LinkedIn /in/jyoti-8b7464242 ✨"],
+    social: ["LinkedIn /in/jyoti-8b7464242 · email ✨"],
     stats: [
-      "2 yrs 10 mos in production · 5 client products · 3 markets 📦",
-      "Markets: Australia, the United States and Angola 🌍",
+      "2.5+ yrs shipping production software 📦",
     ],
   },
 
   project: {
     dialysisongo: [
       "DialysisOnGo — clinic booking across India, no booking fees 🩺",
-      "Next.js, TypeScript and PostgreSQL, built with a cross-functional team 🧩",
+      "React, TypeScript and PostgreSQL, built with a cross-functional team 🧩",
     ],
     "sunnyhomes-crm": [
       "Sunny Homes — CRM for an Australian builder: leads, jobs, WHS 📋",
@@ -144,7 +143,7 @@ export const rabbitLines = {
     ],
     tracevenue: [
       "TraceVenue — venues, quotations and contracts in one marketplace 🎪",
-      "React, Node, Express and MongoDB, with real-time notifications 🔔",
+      "React, Node, Express, MongoDB, Socket.IO and AWS, with real-time notifications 🔔",
     ],
     vitalwatch365: [
       "VitalWatch 365 — remote patient monitoring for US clinicians 🫀",
@@ -163,34 +162,42 @@ export const rabbitLines = {
 
   skillGroup: {
     frontend: [
-      "React, Next, TypeScript, Redux Toolkit, Tailwind, SWR, TanStack Query 🌸",
-      "Eleven tools for interfaces that hold up in production ✨",
+      "React, TypeScript, Redux Toolkit, Tailwind, SWR, TanStack Query 🌸",
+      "Ten tools for interfaces that hold up in production ✨",
     ],
     backend: [
       "Node and Express APIs with JWT auth, RBAC and WebSockets 🔧",
-      "Six backend tools — auth and real-time flows included 🔐",
+      "Eight backend tools — auth and real-time flows included 🔐",
     ],
-    data: ["MongoDB for documents, PostgreSQL and SQL for relational data 🗂️"],
+    data: ["MongoDB, PostgreSQL and SQL — plus MongoDB Compass for data workflows 🗂️"],
     cloud: [
-      "AWS EC2, S3, Docker and CI/CD — plus Render and Vercel deploys 🚀",
-      "Six ways to ship, and she has used all of them ✨",
+      "AWS EC2, Amazon S3, Docker and CI/CD — plus GitHub Actions, Render and Vercel 🚀",
+      "Seven ways to ship, and she has used them on client work ✨",
+    ],
+    quality: [
+      "Unit testing, performance, refactoring and responsive design — the reliability layer 🧪",
+      "Five practices that keep shipped products easy to change ✨",
+    ],
+    ai: [
+      "ChatGPT and Claude plus Git, GitHub, Postman and VS Code — always human-reviewed 🧠",
+      "AI-assisted coding paired with her everyday dev tools 🤝",
     ],
     tools: ["Git, GitHub, Postman, VS Code, MongoDB Compass, API integration, performance 🛠️"],
   },
 
   experience: {
     role: [
-      "Software Engineer at Sensation Software Solutions, Jun 2024 → now 💼",
-      "Full-time in Mohali — healthcare, real estate and event products ✨",
+      "Full-Stack Developer at Sensation Software Solutions, Jun 2024 → now 💼",
+      "Full-time in Mohali — healthcare, real estate, events and pharmacy products ✨",
     ],
     internship: [
       "Intern Jan → Jun 2024: TraceMenu, a QR-based restaurant platform 🍽️",
-      "Redux carts, MongoDB transactions and 60% fewer search API calls ✨",
+      "Redux carts, MongoDB transactions, debounced search and real-time updates ✨",
     ],
-    toolkit: ["React, Next, TypeScript, Node, Express, MongoDB, Postgres, AWS, Docker 🧰"],
+    toolkit: ["React, TypeScript, Node, Express, MongoDB, Postgres, AWS, Docker 🧰"],
     numbers: [
-      "2 yrs 10 mos · 5 products · clients in India, Australia, the US, Angola 🔢",
-      "Healthcare twice, real estate, events and a pharmacy marketplace 📦",
+      "2.5+ yrs shipping production software across client products 🔢",
+      "Healthcare, real estate CRM, events and pharmacy products 📦",
     ],
     education: [
       "MCA, Panjab University (2024) · B.Sc. CS, Kurukshetra (2022) 🎓",
@@ -200,12 +207,12 @@ export const rabbitLines = {
 
   about: {
     story: [
-      "2 yrs 10 mos across healthcare, real estate and events — front end to deploys ☕",
-      "React, Next, TypeScript, Node — plus auth, state and AWS delivery 🌸",
+      "2.5+ yrs across healthcare, real estate, events and pharmacy — front end to deploys ☕",
+      "React, TypeScript, Node — plus auth, state and AWS delivery 🌸",
     ],
     glance: [
       "Mohali, Punjab · Sensation Software Solutions · open to opportunities 📋",
-      "Focus: React, Next.js, Node.js — status: available 🌷",
+      "Focus: React, Node.js, Express.js — status: available 🌷",
     ],
     strengths: [
       "Frontend systems, REST APIs, JWT/RBAC, AWS + Docker, delivery ✨",
@@ -219,13 +226,13 @@ export const rabbitLines = {
       "Email her, or copy the address straight from this panel 📋",
     ],
     copy: ["Copied jyotibrar0927@gmail.com — paste it somewhere nice 📋"],
-    links: ["GitHub @Jyoti0902 · LinkedIn /in/jyoti-8b7464242 · email ✨"],
+    links: ["LinkedIn /in/jyoti-8b7464242 · email ✨"],
     status: ["Open to full-time roles and product work — Mohali or remote 🌷"],
   },
 
   ticker: [
-    "React, Next, TypeScript, Node, Express, MongoDB, Postgres, Tailwind, AWS, Docker 🛠️",
-    "Twelve tools sliding by — TanStack Query and REST APIs included 👋",
+    "React, TypeScript, Node, Express, MongoDB, Postgres, Tailwind, AWS, Docker 🛠️",
+    "Fourteen tools sliding by — SWR, TanStack Query and GitHub Actions included 👋",
   ],
 
   theme: {

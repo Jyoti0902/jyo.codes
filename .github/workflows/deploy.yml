@@ -50,6 +50,7 @@ jobs:
           test -f out/index.html || { echo "Error: out/index.html is missing"; exit 1; }
           test -f out/robots.txt || { echo "Error: out/robots.txt is missing"; exit 1; }
           test -f out/sitemap.xml || { echo "Error: out/sitemap.xml is missing"; exit 1; }
+          test -f out/Jyoti_Full_Stack_Developer_Resume.pdf || { echo "Error: out/Jyoti_Full_Stack_Developer_Resume.pdf is missing"; exit 1; }
           echo "Static export verified successfully."
 
       - name: Upload GitHub Pages artifact

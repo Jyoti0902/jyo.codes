@@ -44,6 +44,10 @@ export function Tilt({
     damping: 20,
     mass: 0.4,
   });
+  const smoothSheen = useSpring(sheen, {
+    stiffness: 200,
+    damping: 26,
+  });
 
   const rotateY = useTransform(smoothX, [0, 1], [-max, max]);
   const rotateX = useTransform(smoothY, [0, 1], [max, -max]);
@@ -53,7 +57,7 @@ export function Tilt({
   const shine = useMotionTemplate`radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255,255,255,0.34), rgba(255,255,255,0) 58%)`;
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === "touch") return;
+    if (reduceMotion || event.pointerType === "touch") return;
 
     const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -69,30 +73,32 @@ export function Tilt({
     sheen.set(0);
   }
 
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={`relative ${className}`}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformPerspective: 1100,
-        transformStyle: "preserve-3d",
-      }}
-      whileHover={hoverScale !== 1 ? { scale: hoverScale } : undefined}
+      style={
+        reduceMotion
+          ? undefined
+          : {
+              rotateX,
+              rotateY,
+              transformPerspective: 1100,
+              transformStyle: "preserve-3d",
+            }
+      }
+      whileHover={
+        !reduceMotion && hoverScale !== 1 ? { scale: hoverScale } : undefined
+      }
       transition={{ type: "spring", stiffness: 220, damping: 26 }}
     >
       {children}
 
-      {glare ? (
+      {glare && !reduceMotion ? (
         <motion.span
           aria-hidden
-          style={{ background: shine, opacity: sheen }}
+          style={{ background: shine, opacity: smoothSheen }}
           className="pointer-events-none absolute inset-0 z-20 rounded-[inherit]"
         />
       ) : null}

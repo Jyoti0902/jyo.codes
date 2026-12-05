@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import {
   AnimatePresence,
+  MotionConfig,
   animate,
   motion,
   useMotionValue,
@@ -297,12 +298,14 @@ export function RabbitProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <RabbitActionsContext.Provider value={actions}>
-      <RabbitStateContext.Provider value={state}>
-        {children}
-        <RabbitMascot />
-      </RabbitStateContext.Provider>
-    </RabbitActionsContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <RabbitActionsContext.Provider value={actions}>
+        <RabbitStateContext.Provider value={state}>
+          {children}
+          <RabbitMascot />
+        </RabbitStateContext.Provider>
+      </RabbitActionsContext.Provider>
+    </MotionConfig>
   );
 }
 
@@ -330,11 +333,11 @@ function RabbitMascot() {
     }
 
     const id = window.setInterval(() => {
-      animate(x, (Math.random() - 0.5) * 24, {
+      animate(x, -Math.random() * 14, {
         duration: 2.8,
         ease: "easeInOut",
       });
-      animate(rotate, (Math.random() - 0.5) * 5, {
+      animate(rotate, (Math.random() - 0.5) * 4, {
         duration: 2.8,
         ease: "easeInOut",
       });
@@ -495,21 +498,18 @@ function Bunny({
 
   return (
     <span
-      className={`relative block h-full w-full ${sleeping ? "mascot-napping" : ""
-        }`}
+      className={`relative block h-full w-full ${
+        sleeping ? "mascot-napping" : ""
+      }`}
     >
       <Image
-        key={stickerPath}
         src={asset(stickerPath)}
         alt={`Momo expression: ${expression}`}
         width={300}
         height={350}
-        priority
+        loading="eager"
         aria-hidden
-        className={`absolute inset-0 w-full transition-all duration-300 
-  
-            bottom-0 top-auto h-full object-contain object-bottom drop-shadow-sm"
-        `}
+        className="absolute inset-x-0 bottom-0 top-auto h-full w-full object-contain object-bottom drop-shadow-sm transition-transform duration-300"
       />
     </span>
   );

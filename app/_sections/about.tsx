@@ -8,9 +8,10 @@ import { site } from "@/lib/site";
 const facts = [
   ["Role", site.role],
   ["Location", site.location],
-  ["Company", site.experience.company],
-  ["Focus", "React · Next.js · Node.js"],
-  ["Status", "Open to opportunities"],
+  ["Company", "Sensation Software Solutions"],
+  ["Markets", "India · Australia · US · Angola"],
+  ["Focus", "React · Node.js · Express.js"],
+  ["Status", "Open to full-time roles"],
 ] as const;
 
 export function About() {
@@ -35,12 +36,19 @@ export function About() {
               expression="coffee"
               className="h-full"
             >
-              <div className="card h-full p-6 sm:p-8">
-                <p className="text-[10px] font-medium tracking-[0.18em] text-accent uppercase">
+              <div className="card card-glow relative h-full overflow-hidden p-6 sm:p-8">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-5 right-4 text-[7rem] leading-none font-semibold text-ink/[0.03] select-none"
+                >
+                  “
+                </span>
+
+                <p className="relative text-[10px] font-medium tracking-[0.18em] text-accent uppercase">
                   A little context
                 </p>
 
-                <div className="mt-5 space-y-4">
+                <div className="relative mt-5 space-y-4">
                   {site.about.map((paragraph, index) => (
                     <p
                       key={paragraph}
@@ -55,7 +63,7 @@ export function About() {
                   ))}
                 </div>
 
-                <div className="mt-7 flex flex-wrap gap-2 border-t border-line pt-5">
+                <div className="relative mt-7 flex flex-wrap gap-2 border-t border-line pt-5">
                   {site.focus.map((focus) => (
                     <span
                       key={focus}

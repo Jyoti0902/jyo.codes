@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/lib/site";
 import { pick, rabbitLines, type MomoExpression } from "@/lib/rabbit";
 import {
   ArrowUpRight,
   Close,
   Download,
-  Github,
   Linkedin,
   Mail,
   Menu,
@@ -22,6 +21,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const reduceMotion = useReducedMotion();
   const rabbit = useRabbit();
 
   const navExpressions: Record<string, MomoExpression> = {
@@ -55,6 +55,15 @@ export function SiteHeader() {
 
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48;
+
+      if (nearBottom && sections.length > 0) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
 
       const threshold = window.scrollY + window.innerHeight * 0.35;
       let current = "home";
@@ -140,7 +149,11 @@ export function SiteHeader() {
                   <motion.span
                     layoutId="nav-active"
                     className="absolute inset-0 rounded-full bg-elevated"
-                    transition={{ type: "spring", stiffness: 400, damping: 36 }}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 400, damping: 36 }
+                    }
                   />
                 ) : null}
                 <span className="relative z-10">{navItem.label}</span>
@@ -154,7 +167,7 @@ export function SiteHeader() {
 
           <a
             href={site.resume}
-            download="Jyoti-Resume.pdf"
+            download={site.resumeFilename}
             className="hidden items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-[12px] font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent sm:inline-flex"
           >
             <Download className="size-3.5" />
@@ -178,10 +191,14 @@ export function SiteHeader() {
         {open ? (
           <motion.div
             id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
+            }
             className="overflow-hidden border-t border-line bg-canvas/95 backdrop-blur-xl lg:hidden"
           >
             <nav
@@ -206,7 +223,7 @@ export function SiteHeader() {
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <a
                   href={site.resume}
-                  download="Jyoti-Resume.pdf"
+                  download={site.resumeFilename}
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 py-2.5 text-[12.5px] font-medium text-muted transition-colors hover:text-ink"
                 >
                   <Download className="size-3.5" />
@@ -223,16 +240,6 @@ export function SiteHeader() {
               </div>
 
               <div className="mt-3 flex items-center gap-2">
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                  className="inline-flex size-10 flex-1 items-center justify-center gap-2 rounded-full border border-line text-[12.5px] text-muted transition-colors hover:text-ink"
-                >
-                  <Github className="size-4" />
-                  GitHub
-                </a>
                 <a
                   href={site.linkedin}
                   target="_blank"

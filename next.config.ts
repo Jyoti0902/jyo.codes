@@ -13,6 +13,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export",
+  devIndicators: false,
   basePath: basePath || undefined,
   // GitHub Pages has no image optimisation server, so images ship as-is.
   images: {

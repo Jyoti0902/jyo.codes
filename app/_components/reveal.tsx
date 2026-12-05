@@ -3,14 +3,17 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 /**
- * Scroll-triggered reveal. Kept subtle so long sections stay readable.
+ * Scroll-triggered reveal. Uses GPU-composited opacity and transform only so
+ * large cards and aurora panels stay smooth across devices.
  */
 export function Reveal({
   children,
   className = "",
   delay = 0,
-  y = 26,
+  y = 20,
 }: {
   children: ReactNode;
   className?: string;
@@ -22,14 +25,14 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+      initial={reduceMotion ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px 0px -70px 0px" }}
-      transition={{
-        duration: 0.75,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -32px 0px" }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { duration: 0.6, delay, ease: EASE }
+      }
     >
       {children}
     </motion.div>
@@ -42,7 +45,7 @@ export function Reveal({
 export function RevealGroup({
   children,
   className = "",
-  stagger = 0.08,
+  stagger = 0.06,
 }: {
   children: ReactNode;
   className?: string;
@@ -55,10 +58,12 @@ export function RevealGroup({
       className={className}
       initial={reduceMotion ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, margin: "-60px 0px" }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -32px 0px" }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: stagger } },
+        visible: {
+          transition: { staggerChildren: reduceMotion ? 0 : stagger },
+        },
       }}
     >
       {children}
@@ -73,15 +78,19 @@ export function RevealItem({
   children: ReactNode;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 22 },
+        hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+          transition: reduceMotion
+            ? { duration: 0 }
+            : { duration: 0.55, ease: EASE },
         },
       }}
     >

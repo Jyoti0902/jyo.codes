@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import Script from "next/script";
 import { RabbitProvider } from "./_components/rabbit";
 import { ScrollProgress } from "./_components/scroll-progress";
 import { SiteFooter } from "./_components/site-footer";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
         url: `${site.url}/og.png`,
         width: 1200,
         height: 630,
-        alt: "Jyoti — Software Engineer",
+        alt: "Jyoti — Full-Stack Developer",
       },
     ],
   },
@@ -65,15 +66,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} h-full antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`,
-          }}
-        />
-      </head>
-
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`}
+        </Script>
         <RabbitProvider>
           <a
             href="#main"

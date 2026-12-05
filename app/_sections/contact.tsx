@@ -3,7 +3,7 @@ import { Reveal } from "@/app/_components/reveal";
 import { Hint } from "@/app/_components/hint";
 import {
   ArrowUpRight,
-  Github,
+  Download,
   Linkedin,
   Mail,
   MapPin,
@@ -12,11 +12,6 @@ import { rabbitLines } from "@/lib/rabbit";
 import { site } from "@/lib/site";
 
 const elsewhere = [
-  {
-    label: "github.com/Jyoti0902",
-    href: site.github,
-    Icon: Github,
-  },
   {
     label: "linkedin.com/in/jyoti",
     href: site.linkedin,
@@ -39,11 +34,21 @@ export function Contact() {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <Reveal>
           <Hint lines={rabbitLines.contact.panel} expression="love">
-            <div className="card relative overflow-hidden">
+            <div className="card card-glow relative overflow-hidden">
               <div
                 aria-hidden
-                className="aurora pointer-events-none absolute -top-24 -right-16 size-[420px] rounded-full opacity-80 blur-2xl"
+                className="grid-bg pointer-events-none absolute inset-0 opacity-50"
               />
+              <div
+                aria-hidden
+                className="aurora aurora-drift pointer-events-none absolute -top-24 -right-16 size-[420px] rounded-full opacity-80 blur-2xl"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute right-6 bottom-2 text-[8rem] leading-none font-semibold tracking-[-0.08em] text-ink/[0.025] select-none"
+              >
+                05
+              </span>
 
               <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:p-12">
                 <div>
@@ -71,6 +76,15 @@ export function Contact() {
                     </a>
 
                     <CopyEmail email={site.email} />
+
+                    <a
+                      href={site.resume}
+                      download={site.resumeFilename}
+                      className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                    >
+                      <Download className="size-3.5" />
+                      Résumé
+                    </a>
                   </div>
 
                   <a
@@ -112,7 +126,7 @@ export function Contact() {
                   <div className="rounded-xl border border-line bg-canvas/60 p-4">
                     <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-accent uppercase">
                       <span className="status-dot size-1.5 rounded-full bg-accent" />
-                      Open to opportunities
+                      Open to full-time roles
                     </p>
 
                     <p className="mt-2.5 flex items-center gap-1.5 text-[12px] text-muted">
@@ -121,7 +135,7 @@ export function Contact() {
                     </p>
 
                     <p className="mt-2 text-[12px] leading-relaxed text-muted">
-                      Full-time roles · product work · interesting problems
+                      Full-stack roles · product work · interesting problems
                     </p>
                   </div>
                 </div>

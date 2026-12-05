@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { ArrowUpRight, Github, Linkedin, Mail } from "./icons";
+import { ArrowUpRight, Linkedin, Mail } from "./icons";
 
 export function SiteFooter() {
   return (
@@ -17,7 +17,7 @@ export function SiteFooter() {
             </a>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Software Engineer building reliable web products — responsive
+              Full-Stack Developer building reliable web products — responsive
               interfaces, secure APIs and dependable deployments.
             </p>
 
@@ -53,7 +53,6 @@ export function SiteFooter() {
             </p>
             <div className="mt-4 flex flex-col gap-2.5">
               {[
-                { label: "GitHub", href: site.github, Icon: Github },
                 { label: "LinkedIn", href: site.linkedin, Icon: Linkedin },
                 { label: "Email", href: `mailto:${site.email}`, Icon: Mail },
                 { label: "Résumé", href: site.resume, Icon: ArrowUpRight },
@@ -71,6 +70,12 @@ export function SiteFooter() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div aria-hidden className="mt-12 overflow-x-clip">
+          <p className="footer-wordmark pb-2 text-[clamp(3.5rem,12vw,9rem)] leading-[0.95] font-semibold tracking-[-0.04em] select-none">
+            jyo.codes
+          </p>
         </div>
 
         {/* Right padding keeps the last row clear of the fixed mascot. */}
