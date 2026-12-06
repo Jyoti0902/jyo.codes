@@ -11,7 +11,7 @@ export function Ticker() {
       className="border-y border-line bg-surface"
     >
       <Hint lines={rabbitLines.ticker}>
-        <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl items-center gap-2.5 px-3 py-3 min-[360px]:gap-4 min-[360px]:px-4 sm:px-6">
           <span className="shrink-0 text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
             Toolkit
           </span>

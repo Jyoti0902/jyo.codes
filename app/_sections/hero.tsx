@@ -114,12 +114,13 @@ export function Hero() {
         className="aurora aurora-drift pointer-events-none absolute -top-44 right-[-12%] h-[520px] w-[520px] rounded-full opacity-70 blur-2xl sm:h-[660px] sm:w-[660px]"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-14">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
+      <div className="relative mx-auto w-full max-w-6xl px-3 pt-8 pb-8 min-[360px]:px-4 sm:px-6 sm:pt-14 sm:pb-14">
+        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
           <motion.div
             initial={reduceMotion ? "visible" : "hidden"}
             animate="visible"
             variants={container}
+            className="min-w-0"
           >
             <motion.div
               variants={item}
@@ -139,7 +140,7 @@ export function Hero() {
               </span>
             </motion.div>
 
-            <h1 className="mt-5 max-w-[16ch] text-[clamp(2.5rem,5.4vw,4.15rem)] leading-[0.95] font-semibold tracking-[-0.055em] text-balance">
+            <h1 className="mt-5 max-w-[16ch] text-[clamp(1.75rem,5.5vw+0.75rem,4.15rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-balance">
               <SplitText
                 text={site.hero.headingLead}
                 delay={0.12}
@@ -232,7 +233,7 @@ export function Hero() {
             }
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative"
+            className="relative min-w-0"
           >
             <div
               className="relative mx-auto max-w-xl lg:max-w-none"
@@ -246,8 +247,8 @@ export function Hero() {
                 hoverScale={1.006}
                 className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_28px_72px_-44px_rgba(24,24,27,0.4)]"
               >
-                <div className="flex items-center gap-2 border-b border-line bg-elevated/70 px-3.5 py-2">
-                  <span aria-hidden className="flex gap-1">
+                <div className="flex items-center gap-2 border-b border-line bg-elevated/70 px-3 py-2 sm:px-3.5">
+                  <span aria-hidden className="hidden gap-1 min-[300px]:flex">
                     <span className="size-1.5 rounded-full bg-danger/60" />
                     <span className="size-1.5 rounded-full bg-warn/60" />
                     <span className="size-1.5 rounded-full bg-accent-fill/70" />
@@ -345,8 +346,8 @@ export function Hero() {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between gap-3 bg-elevated/50 px-3.5 py-2.5">
-                  <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 bg-elevated/50 px-3 py-2.5 sm:px-3.5">
+                  <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2 text-[10px] font-medium tracking-[0.16em] text-faint uppercase">
                       <span className="tabular-nums text-accent">
                         {String(shot + 1).padStart(2, "0")} /{" "}

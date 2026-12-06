@@ -30,13 +30,13 @@ export function About() {
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-8">
-          <Reveal>
+          <Reveal className="min-w-0">
             <Hint
               lines={rabbitLines.about.story}
               expression="coffee"
               className="h-full"
             >
-              <div className="card card-glow relative h-full overflow-hidden p-6 sm:p-8">
+              <div className="card card-glow relative h-full overflow-hidden p-4 min-[360px]:p-6 sm:p-8">
                 <span
                   aria-hidden
                   className="pointer-events-none absolute -top-5 right-4 text-[7rem] leading-none font-semibold text-ink/[0.03] select-none"
@@ -77,10 +77,10 @@ export function About() {
             </Hint>
           </Reveal>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex min-w-0 flex-col gap-6">
             <Reveal delay={0.05}>
               <Hint lines={rabbitLines.about.glance} expression="thinking">
-                <div className="card p-6">
+                <div className="card p-4 min-[360px]:p-6">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     At a glance
                   </p>
@@ -89,10 +89,10 @@ export function About() {
                     {facts.map(([key, value]) => (
                       <div
                         key={key}
-                        className="flex items-start justify-between gap-4 border-b border-line pb-3 last:border-b-0 last:pb-0"
+                        className="flex flex-col gap-0.5 border-b border-line pb-3 last:border-b-0 last:pb-0 min-[340px]:flex-row min-[340px]:items-start min-[340px]:justify-between min-[340px]:gap-4"
                       >
                         <dt className="text-[11.5px] text-faint">{key}</dt>
-                        <dd className="text-right text-[12.5px] font-medium text-ink">
+                        <dd className="text-[12.5px] font-medium text-ink min-[340px]:text-right">
                           {value}
                         </dd>
                       </div>
@@ -104,7 +104,7 @@ export function About() {
 
             <Reveal delay={0.1}>
               <Hint lines={rabbitLines.about.strengths} expression="wink_thumbs">
-                <div className="card p-6">
+                <div className="card p-4 min-[360px]:p-6">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     Strengths
                   </p>

@@ -58,7 +58,7 @@ export function Skills() {
                   expression={skillExpressions[group.key] ?? "thinking"}
                   className="h-full"
                 >
-                  <div className="card card-hover group relative flex h-full flex-col overflow-hidden p-5 sm:p-6">
+                  <div className="card card-hover group relative flex h-full min-w-0 flex-col overflow-hidden p-4 min-[360px]:p-5 sm:p-6">
                     <span
                       aria-hidden
                       className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"

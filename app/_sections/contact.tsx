@@ -50,13 +50,13 @@ export function Contact() {
                 05
               </span>
 
-              <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:p-12">
-                <div>
+              <div className="relative grid gap-8 p-4 min-[360px]:p-6 sm:gap-10 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:p-12">
+                <div className="min-w-0">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-accent uppercase">
                     05 — Contact
                   </p>
 
-                  <h2 className="mt-4 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.05] font-semibold tracking-[-0.045em] text-balance">
+                  <h2 className="mt-4 text-[clamp(1.5rem,3.8vw+0.65rem,3rem)] leading-[1.06] font-semibold tracking-[-0.045em] text-balance">
                     {site.contact.heading}{" "}
                     <span className="text-accent">{site.contact.accent}</span>
                   </h2>
@@ -68,7 +68,7 @@ export function Contact() {
                   <div className="mt-7 flex flex-wrap items-center gap-2.5">
                     <a
                       href={`mailto:${site.email}`}
-                      className="group inline-flex items-center gap-2 rounded-full bg-accent-fill px-5 py-2.5 text-[13px] font-medium text-accent-fill-ink shadow-sm transition hover:brightness-105"
+                      className="group inline-flex items-center gap-2 rounded-full bg-accent-fill px-4 py-2 text-[12.5px] font-medium text-accent-fill-ink shadow-sm transition hover:brightness-105 sm:px-5 sm:py-2.5 sm:text-[13px]"
                     >
                       <Mail className="size-3.5" />
                       Email me
@@ -80,7 +80,7 @@ export function Contact() {
                     <a
                       href={site.resume}
                       download={site.resumeFilename}
-                      className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                      className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-[12.5px] font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent sm:px-5 sm:py-2.5 sm:text-[13px]"
                     >
                       <Download className="size-3.5" />
                       Résumé
@@ -89,13 +89,13 @@ export function Contact() {
 
                   <a
                     href={`mailto:${site.email}`}
-                    className="mt-6 inline-flex items-center gap-2 text-[13px] text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    className="mt-6 inline-block max-w-full break-all text-[13px] text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                   >
                     {site.email}
                   </a>
                 </div>
 
-                <div className="flex flex-col gap-6">
+                <div className="flex min-w-0 flex-col gap-6">
                   <div>
                     <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                       Elsewhere

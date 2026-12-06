@@ -77,7 +77,7 @@ function ShotFrame({ project }: { project: Project }) {
     <figure
       aria-label={`${project.title} screenshots`}
       onKeyDown={onCarouselKeyDown}
-      className="group/shot flex h-full flex-col justify-between border-b border-line bg-elevated/45 p-3 sm:p-4 lg:border-r lg:border-b-0 lg:p-5"
+      className="group/shot flex h-full min-w-0 flex-col justify-between border-b border-line bg-elevated/45 p-2.5 min-[360px]:p-3 sm:p-4 lg:border-r lg:border-b-0 lg:p-5"
       onMouseEnter={() =>
         rabbit.say(pick(rabbitLines.shot), {
           mood: "curious",
@@ -260,7 +260,7 @@ function ShotFrame({ project }: { project: Project }) {
 
 function Detail({ project }: { project: Project }) {
   return (
-    <div className="relative flex h-full flex-col justify-between p-5 sm:p-6 lg:p-7">
+    <div className="relative flex h-full min-w-0 flex-col justify-between p-4 min-[360px]:p-5 sm:p-6 lg:p-7">
       <div className="relative">
         <span
           aria-hidden
@@ -277,7 +277,7 @@ function Detail({ project }: { project: Project }) {
           <span className="text-faint">{project.client}</span>
         </p>
 
-        <h3 className="relative mt-1.5 max-w-[22ch] text-xl font-semibold tracking-[-0.035em] text-balance sm:text-2xl">
+        <h3 className="relative mt-1.5 max-w-[22ch] text-[clamp(1.2rem,4.5vw,1.5rem)] font-semibold tracking-[-0.035em] text-balance">
           {project.title}
         </h3>
 
@@ -470,7 +470,7 @@ export function ProjectExplorer({
               onKeyDown={(event) => onTabKeyDown(event, index)}
               onMouseEnter={() => hintProject(entry.slug)}
               onFocus={() => hintProject(entry.slug)}
-              className={`group relative flex shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors duration-200 ${
+              className={`group relative flex max-w-full shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors duration-200 ${
                 selected ? "text-ink" : "text-muted hover:text-ink"
               }`}
             >

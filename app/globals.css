@@ -78,10 +78,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -278,14 +280,27 @@ body::before {
 /* The fade covers the container's horizontal padding, so items scroll in and
    out of the fade instead of being clipped mid-word at the first character. */
 .marquee-mask {
-  padding-inline: 2rem;
+  padding-inline: 1rem;
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 2rem,
-    #000 calc(100% - 2rem),
+    #000 1rem,
+    #000 calc(100% - 1rem),
     transparent 100%
   );
+}
+
+@media (min-width: 480px) {
+  .marquee-mask {
+    padding-inline: 2rem;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 2rem,
+      #000 calc(100% - 2rem),
+      transparent 100%
+    );
+  }
 }
 
 .marquee-track {
@@ -413,6 +428,14 @@ body::before {
 .mascot-napping {
   filter: saturate(0.72) brightness(0.97);
   transition: filter 400ms ease;
+}
+
+/* Hide the decorative floating mascot at extreme zoom (>=400-500% zoom) so it
+   never obscures the zoomed viewport. */
+@media (max-width: 339px), (max-height: 420px) {
+  .mascot-root {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

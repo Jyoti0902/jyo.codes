@@ -72,13 +72,13 @@ export function Experience() {
         </Reveal>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
-          <Reveal>
+          <Reveal className="min-w-0">
             <Hint
               lines={rabbitLines.experience.role}
               expression="celebrate"
               className="h-full"
             >
-              <div className="card relative h-full overflow-hidden p-6 sm:p-8">
+              <div className="card relative h-full overflow-hidden p-4 min-[360px]:p-6 sm:p-8">
                 <span
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-accent-fill via-accent-fill/60 to-transparent"
@@ -134,10 +134,10 @@ export function Experience() {
             </Hint>
           </Reveal>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex min-w-0 flex-col gap-6">
             <Reveal delay={0.05}>
               <Hint lines={rabbitLines.experience.toolkit} expression="coding">
-                <div className="card p-6">
+                <div className="card p-4 min-[360px]:p-6">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     Toolkit in use
                   </p>
@@ -160,7 +160,7 @@ export function Experience() {
                 lines={rabbitLines.experience.numbers}
                 expression="double_thumbs"
               >
-                <div className="card p-6">
+                <div className="card p-4 min-[360px]:p-6">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     By the numbers
                   </p>
@@ -193,7 +193,7 @@ export function Experience() {
             expression="coffee"
             className="h-full"
           >
-            <div className="card p-6 sm:p-8">
+            <div className="card p-4 min-[360px]:p-6 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
@@ -264,7 +264,7 @@ export function Experience() {
                 className="h-full"
               >
                 <div className="card card-hover h-full p-5">
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-[10px] font-medium tracking-[0.16em] text-faint uppercase">
                       {entry.period}
                     </p>

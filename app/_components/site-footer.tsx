@@ -23,9 +23,9 @@ export function SiteFooter() {
 
             <a
               href={`mailto:${site.email}`}
-              className="mt-5 inline-flex items-center gap-2 text-[13px] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              className="mt-5 inline-flex max-w-full items-center gap-2 break-all text-[13px] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             >
-              <Mail className="size-3.5" />
+              <Mail className="size-3.5 shrink-0" />
               {site.email}
             </a>
           </div>
@@ -73,7 +73,7 @@ export function SiteFooter() {
         </div>
 
         <div aria-hidden className="mt-12 overflow-x-clip">
-          <p className="footer-wordmark pb-2 text-[clamp(3.5rem,12vw,9rem)] leading-[0.95] font-semibold tracking-[-0.04em] select-none">
+          <p className="footer-wordmark pb-2 text-[clamp(2.15rem,13vw,9rem)] leading-[0.95] font-semibold tracking-[-0.04em] select-none">
             jyo.codes
           </p>
         </div>

@@ -33,7 +33,7 @@ export function SectionHeading({
           <span aria-hidden className="h-px flex-1 bg-line" />
         </div>
 
-        <h2 className="relative mt-4 text-[clamp(1.95rem,4.2vw,3rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">
+        <h2 className="relative mt-4 text-[clamp(1.5rem,3.8vw+0.65rem,3rem)] leading-[1.06] font-semibold tracking-[-0.045em] text-balance">
           {title}
         </h2>
 

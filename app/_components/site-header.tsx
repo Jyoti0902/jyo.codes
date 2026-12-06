@@ -110,7 +110,7 @@ export function SiteHeader() {
           : "border-transparent bg-canvas/60 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-12 min-[360px]:h-14 w-full max-w-6xl items-center gap-2 px-3 min-[360px]:px-4 sm:h-16 sm:px-6">
         <a
           href="#home"
           className="group flex shrink-0 items-center gap-2.5"
@@ -199,11 +199,11 @@ export function SiteHeader() {
                 ? { duration: 0 }
                 : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
             }
-            className="overflow-hidden border-t border-line bg-canvas/95 backdrop-blur-xl lg:hidden"
+            className="max-h-[calc(100dvh-3rem)] overflow-y-auto border-t border-line bg-canvas/95 backdrop-blur-xl lg:hidden"
           >
             <nav
               aria-label="Mobile"
-              className="mx-auto max-w-6xl px-4 py-4 sm:px-6"
+              className="mx-auto max-w-6xl px-3 py-3 min-[360px]:px-4 min-[360px]:py-4 sm:px-6"
             >
               {site.nav.map((navItem) => (
                 <a
@@ -211,16 +211,16 @@ export function SiteHeader() {
                   href={navItem.href}
                   onClick={() => setOpen(false)}
                   onMouseEnter={() => hintNav(navItem.href.replace("#", ""))}
-                  className="group flex items-center justify-between border-b border-line py-3.5"
+                  className="group flex items-center justify-between border-b border-line py-2.5 min-[360px]:py-3.5"
                 >
-                  <span className="text-[15px] font-medium text-ink">
+                  <span className="text-[14px] font-medium text-ink min-[360px]:text-[15px]">
                     {navItem.label}
                   </span>
                   <ArrowUpRight className="size-4 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                 </a>
               ))}
 
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 min-[300px]:grid-cols-2">
                 <a
                   href={site.resume}
                   download={site.resumeFilename}

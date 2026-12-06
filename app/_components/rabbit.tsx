@@ -385,7 +385,7 @@ function RabbitMascot() {
   };
 
   return (
-    <div className="pointer-events-none fixed right-3 bottom-3 z-40 flex items-end gap-1.5 sm:right-5 sm:bottom-5">
+    <div className="mascot-root pointer-events-none fixed right-3 bottom-3 z-40 flex items-end gap-1.5 sm:right-5 sm:bottom-5">
       <p aria-live="polite" role="status" className="sr-only">
         {message?.text ?? ""}
       </p>
