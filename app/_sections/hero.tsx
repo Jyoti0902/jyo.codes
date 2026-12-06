@@ -114,8 +114,8 @@ export function Hero() {
         className="aurora aurora-drift pointer-events-none absolute -top-44 right-[-12%] h-[520px] w-[520px] rounded-full opacity-70 blur-2xl sm:h-[660px] sm:w-[660px]"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-3 pt-8 pb-8 min-[360px]:px-4 sm:px-6 sm:pt-14 sm:pb-14">
-        <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
+      <div className="relative mx-auto w-full max-w-6xl px-3 pt-6 pb-8 min-[360px]:px-4 sm:px-6 sm:pt-10 sm:pb-10 lg:pt-14 lg:pb-14">
+        <div className="grid items-center gap-8 md:grid-cols-[1fr_1fr] md:gap-8 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
           <motion.div
             initial={reduceMotion ? "visible" : "hidden"}
             animate="visible"
@@ -140,7 +140,7 @@ export function Hero() {
               </span>
             </motion.div>
 
-            <h1 className="mt-5 max-w-[16ch] text-[clamp(1.75rem,5.5vw+0.75rem,4.15rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-balance">
+            <h1 className="mt-5 max-w-[16ch] text-[clamp(1.7rem,4.2vw+0.6rem,4.15rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-balance">
               <SplitText
                 text={site.hero.headingLead}
                 delay={0.12}
@@ -236,7 +236,7 @@ export function Hero() {
             className="relative min-w-0"
           >
             <div
-              className="relative mx-auto max-w-xl lg:max-w-none"
+              className="relative mx-auto max-w-xl md:max-w-none"
               onPointerEnter={() => setPaused(true)}
               onPointerLeave={() => setPaused(false)}
               onFocusCapture={() => setPaused(true)}
@@ -385,7 +385,7 @@ export function Hero() {
                     <a
                       href="#work"
                       onMouseEnter={() => hint("primary", "excited")}
-                      className="inline-flex items-center gap-1 rounded-full bg-accent-fill px-3 py-1.5 text-[11px] font-medium text-accent-fill-ink transition hover:brightness-105"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-accent-fill px-3 py-1.5 text-[11px] font-medium text-accent-fill-ink transition hover:brightness-105"
                     >
                       View work
                       <ArrowUpRight className="size-3" />

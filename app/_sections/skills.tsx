@@ -37,7 +37,7 @@ export function Skills() {
     <section
       id="skills"
       data-rabbit-section="skills"
-      className="relative scroll-mt-20 border-t border-line bg-surface py-20 sm:py-28"
+      className="relative scroll-mt-16 border-t border-line bg-surface py-12 sm:py-16 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading

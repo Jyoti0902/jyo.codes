@@ -428,7 +428,7 @@ function RabbitMascot() {
           style={{ x, y, rotate }}
           aria-label={MESSAGES[sleeping ? 0 : 1]}
           title={MESSAGES[sleeping ? 0 : 1]}
-          className="group relative block size-[92px] cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:size-[112px]"
+          className="group relative block size-[78px] cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:size-[92px] lg:size-[108px]"
         >
           <motion.span
             animate={

@@ -199,7 +199,7 @@ export function SiteHeader() {
                 ? { duration: 0 }
                 : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
             }
-            className="max-h-[calc(100dvh-3rem)] overflow-y-auto border-t border-line bg-canvas/95 backdrop-blur-xl lg:hidden"
+            className="max-h-[calc(100dvh-3rem)] min-[360px]:max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-canvas/95 backdrop-blur-xl lg:hidden"
           >
             <nav
               aria-label="Mobile"

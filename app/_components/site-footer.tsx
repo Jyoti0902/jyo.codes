@@ -4,9 +4,9 @@ import { ArrowUpRight, Linkedin, Mail } from "./icons";
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_0.8fr_0.8fr]">
-          <div>
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
+        <div className="grid gap-8 min-[420px]:grid-cols-2 md:grid-cols-[1.6fr_0.8fr_0.8fr] md:gap-10">
+          <div className="min-w-0 min-[420px]:col-span-2 md:col-span-1">
             <a href="#home" className="inline-flex items-center gap-2.5">
               <span className="grid size-8 place-items-center rounded-lg bg-accent-fill text-[13px] font-semibold text-accent-fill-ink">
                 j

@@ -430,9 +430,9 @@ body::before {
   transition: filter 400ms ease;
 }
 
-/* Hide the decorative floating mascot at extreme zoom (>=400-500% zoom) so it
-   never obscures the zoomed viewport. */
-@media (max-width: 339px), (max-height: 420px) {
+/* Hide the decorative floating mascot when the viewport is zoomed in (>=200%-500%
+   on laptops/desktops) or too small for a corner overlay without crowding content. */
+@media (max-width: 359px), (max-height: 460px) {
   .mascot-root {
     display: none !important;
   }

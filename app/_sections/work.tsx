@@ -7,7 +7,7 @@ export function Work() {
     <section
       id="work"
       data-rabbit-section="work"
-      className="relative scroll-mt-16 border-t border-line bg-surface py-14 sm:py-20"
+      className="relative scroll-mt-16 border-t border-line bg-surface py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading

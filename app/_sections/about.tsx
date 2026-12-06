@@ -19,7 +19,7 @@ export function About() {
     <section
       id="about"
       data-rabbit-section="about"
-      className="relative scroll-mt-20 border-t border-line bg-canvas py-20 sm:py-28"
+      className="relative scroll-mt-16 border-t border-line bg-canvas py-12 sm:py-16 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading
@@ -77,10 +77,14 @@ export function About() {
             </Hint>
           </Reveal>
 
-          <div className="flex min-w-0 flex-col gap-6">
-            <Reveal delay={0.05}>
-              <Hint lines={rabbitLines.about.glance} expression="thinking">
-                <div className="card p-4 min-[360px]:p-6">
+          <div className="grid min-w-0 gap-6 sm:grid-cols-2 lg:flex lg:flex-col">
+            <Reveal delay={0.05} className="h-full">
+              <Hint
+                lines={rabbitLines.about.glance}
+                expression="thinking"
+                className="h-full"
+              >
+                <div className="card h-full p-4 min-[360px]:p-6">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     At a glance
                   </p>
@@ -102,9 +106,13 @@ export function About() {
               </Hint>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <Hint lines={rabbitLines.about.strengths} expression="wink_thumbs">
-                <div className="card p-4 min-[360px]:p-6">
+            <Reveal delay={0.1} className="h-full">
+              <Hint
+                lines={rabbitLines.about.strengths}
+                expression="wink_thumbs"
+                className="h-full"
+              >
+                <div className="card h-full p-4 min-[360px]:p-6">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-faint uppercase">
                     Strengths
                   </p>

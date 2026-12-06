@@ -19,7 +19,7 @@ export function Experience() {
     <section
       id="experience"
       data-rabbit-section="experience"
-      className="relative scroll-mt-20 border-t border-line bg-canvas py-20 sm:py-28"
+      className="relative scroll-mt-16 border-t border-line bg-canvas py-12 sm:py-16 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <SectionHeading
@@ -30,7 +30,7 @@ export function Experience() {
         />
 
         <Reveal className="mt-10">
-          <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface/60 p-4 sm:flex-row sm:items-center sm:gap-5">
+          <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface/60 p-4 md:flex-row md:items-center md:gap-5">
             <div className="flex items-center gap-3">
               <span className="relative flex size-2.5 shrink-0">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-fill opacity-60 motion-reduce:hidden" />
@@ -46,7 +46,7 @@ export function Experience() {
               </div>
             </div>
 
-            <span aria-hidden className="hidden h-px flex-1 bg-line sm:block" />
+            <span aria-hidden className="hidden h-px flex-1 bg-line md:block" />
 
             <div className="flex items-center gap-3">
               <span className="size-2.5 shrink-0 rounded-full border border-line-strong bg-surface" />
@@ -63,7 +63,7 @@ export function Experience() {
             <a
               href={site.resume}
               download={site.resumeFilename}
-              className="group inline-flex w-fit items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-2 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
+              className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-2 text-[11.5px] font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
             >
               <Download className="size-3.5" />
               Résumé

@@ -77,7 +77,7 @@ function ShotFrame({ project }: { project: Project }) {
     <figure
       aria-label={`${project.title} screenshots`}
       onKeyDown={onCarouselKeyDown}
-      className="group/shot flex h-full min-w-0 flex-col justify-between border-b border-line bg-elevated/45 p-2.5 min-[360px]:p-3 sm:p-4 lg:border-r lg:border-b-0 lg:p-5"
+      className="group/shot flex h-full min-w-0 flex-col justify-between border-b border-line bg-elevated/45 p-2.5 min-[360px]:p-3 sm:p-4 md:border-r md:border-b-0 lg:p-5"
       onMouseEnter={() =>
         rabbit.say(pick(rabbitLines.shot), {
           mood: "curious",
@@ -92,7 +92,7 @@ function ShotFrame({ project }: { project: Project }) {
       <Tilt
         max={2}
         hoverScale={1}
-        className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_16px_40px_-28px_rgba(24,24,27,0.35)]"
+        className="mx-auto w-full max-w-xl overflow-hidden rounded-xl border border-line bg-surface shadow-[0_16px_40px_-28px_rgba(24,24,27,0.35)] md:max-w-none"
       >
         <div className="flex items-center gap-2 border-b border-line bg-elevated/70 px-3 py-2">
           <span aria-hidden className="flex gap-1">
@@ -449,7 +449,7 @@ export function ProjectExplorer({
       <div
         role="tablist"
         aria-label="Projects"
-        className="no-scrollbar mt-3 flex snap-x gap-1.5 overflow-x-auto rounded-2xl border border-line bg-elevated/60 p-1.5 lg:grid lg:grid-cols-5"
+        className="mt-3 grid grid-cols-1 gap-1.5 rounded-2xl border border-line bg-elevated/60 p-1.5 min-[380px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
       >
         {projects.map((entry, index) => {
           const selected = index === active;
@@ -470,7 +470,7 @@ export function ProjectExplorer({
               onKeyDown={(event) => onTabKeyDown(event, index)}
               onMouseEnter={() => hintProject(entry.slug)}
               onFocus={() => hintProject(entry.slug)}
-              className={`group relative flex max-w-full shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors duration-200 ${
+              className={`group relative flex max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors duration-200 lg:gap-2.5 lg:px-3 ${
                 selected ? "text-ink" : "text-muted hover:text-ink"
               }`}
             >
@@ -538,7 +538,7 @@ export function ProjectExplorer({
                 ? { duration: 0 }
                 : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }
             }
-            className="grid lg:grid-cols-[1.16fr_0.84fr] lg:items-stretch"
+            className="grid md:grid-cols-[1.08fr_0.92fr] md:items-stretch lg:grid-cols-[1.16fr_0.84fr]"
           >
             <ShotFrame project={project} />
             <Detail project={project} />

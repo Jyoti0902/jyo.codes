@@ -29,7 +29,7 @@ export function Contact() {
     <section
       id="contact"
       data-rabbit-section="contact"
-      className="relative scroll-mt-20 border-t border-line bg-surface py-20 sm:py-28"
+      className="relative scroll-mt-16 border-t border-line bg-surface py-12 sm:py-16 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <Reveal>
@@ -50,7 +50,7 @@ export function Contact() {
                 05
               </span>
 
-              <div className="relative grid gap-8 p-4 min-[360px]:p-6 sm:gap-10 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:p-12">
+              <div className="relative grid gap-8 p-4 min-[360px]:p-6 sm:gap-10 sm:p-8 md:grid-cols-[1.15fr_0.85fr] lg:p-12">
                 <div className="min-w-0">
                   <p className="text-[10px] font-medium tracking-[0.18em] text-accent uppercase">
                     05 — Contact
